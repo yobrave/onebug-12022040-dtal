@@ -23,7 +23,8 @@ def pick_line() -> str:
 def ship() -> bool:
     line = pick_line()
     fits = 0 < len(line) <= LIMIT
-    print(json.dumps({"chars": len(line), "gate": LIMIT, "fits": fits}))
+    words = len(line.split())
+    print(json.dumps({"chars": len(line), "words": words, "gate": LIMIT, "fits": fits}))
     if not fits:
         return False
     out_root = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
